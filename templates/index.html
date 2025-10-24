@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Healthcare Chatbot</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-heartbeat"></i>
+                    <h2>HealthBot</h2>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <button class="nav-btn active" data-section="chat">
+                    <i class="fas fa-comments"></i>
+                    <span>Chat</span>
+                </button>
+                <button class="nav-btn" data-section="diseases">
+                    <i class="fas fa-disease"></i>
+                    <span>Diseases</span>
+                </button>
+                <button class="nav-btn" data-section="tips">
+                    <i class="fas fa-lightbulb"></i>
+                    <span>Health Tips</span>
+                </button>
+                <button class="nav-btn" data-section="about">
+                    <i class="fas fa-info-circle"></i>
+                    <span>About</span>
+                </button>
+            </nav>
+            <div class="chat-history-section">
+                <div class="history-header">
+                    <h3>Chat History</h3>
+                    <button class="history-toggle" id="historyToggle">
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                </div>
+                <div class="history-list" id="historyList">
+                    <p class="history-empty">No chat history yet</p>
+                </div>
+            </div>
+            
+            <div class="sidebar-footer">
+                <button class="clear-btn" id="clearChat">
+                    <i class="fas fa-trash"></i>
+                    <span>Clear Chat</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Chat Section -->
+            <section class="section active" id="chat-section">
+                <div class="chat-container">
+                    <!-- Chat Header -->
+                    <div class="chat-header">
+                        <h1><i class="fas fa-stethoscope"></i> Healthcare Assistant</h1>
+                        <p>Describe your symptoms and get instant guidance</p>
+                    </div>
+
+                    <!-- Chat Messages Area -->
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="message bot-message">
+                            <div class="message-content">
+                                <p>👋 Hello! I'm your Healthcare Assistant. I can help you:</p>
+                                <ul style="margin-top: 10px; padding-left: 20px;">
+                                    <li>Identify possible diseases from symptoms</li>
+                                    <li>Get diagnosis information</li>
+                                    <li>Suggest medications</li>
+                                    <li>Recommend specialists</li>
+                                </ul>
+                                <p style="margin-top: 10px; font-size: 0.9em; color: #666;">Type "help" for guidance or describe your symptoms!</p>
+                            </div>
+                            <span class="message-time">Just now</span>
+                        </div>
+                    </div>
+
+                    <!-- Input Area -->
+                    <div class="chat-input-container">
+                        <form id="chatForm" class="chat-input-form">
+                            <div class="input-wrapper">
+                                <input 
+                                    type="text" 
+                                    id="messageInput" 
+                                    placeholder="Describe your symptoms (e.g., 'fever, cough, sore throat')..."
+                                    autocomplete="off"
+                                    required
+                                >
+                                <button type="submit" class="send-btn">
+                                    <i class="fas fa-paper-plane"></i>
+                                </button>
+                            </div>
+                        </form>
+                        <div class="quick-actions">
+                            <p class="quick-label">Quick actions:</p>
+                            <div class="quick-buttons">
+                                <button class="quick-btn" data-message="fever, cough">Fever & Cough</button>
+                                <button class="quick-btn" data-message="nausea, vomiting">Nausea & Vomit</button>
+                                <button class="quick-btn" data-message="headache">Headache</button>
+                                <button class="quick-btn" data-message="help">Help</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Diseases Section -->
+            <section class="section" id="diseases-section">
+                <div class="content-container">
+                    <h2>Available Diseases Database</h2>
+                    <p class="section-subtitle">Browse diseases and their information</p>
+                    <div class="diseases-grid" id="diseasesGrid">
+                        <p class="loading">Loading diseases...</p>
+                    </div>
+                </div>
+            </section>
+            
+
+            <!-- Health Tips Section -->
+            <section class="section" id="tips-section">
+                <div class="content-container">
+                    <h2>Daily Health Tips</h2>
+                    <button class="get-tip-btn" id="getTipBtn">
+                        <i class="fas fa-refresh"></i> Get a Tip
+                    </button>
+                    <div class="health-tip" id="healthTip">
+                        <p class="loading">Click the button to get a health tip!</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- About Section -->
+            <section class="section" id="about-section">
+                <div class="content-container">
+                    <h2>About This Chatbot</h2>
+                    <div class="about-content">
+                        <div class="about-card">
+                            <h3><i class="fas fa-robot"></i> What is HealthBot?</h3>
+                            <p>HealthBot is an intelligent healthcare assistant that helps you understand your symptoms and get preliminary health guidance. It's designed to provide quick, accessible health information.</p>
+                        </div>
+                        
+                        <div class="about-card">
+                            <h3><i class="fas fa-shield-alt"></i> Important Disclaimer</h3>
+                            <p>⚠️ This chatbot provides general health information only and is NOT a substitute for professional medical advice. Always consult a qualified healthcare provider for proper diagnosis and treatment. In case of emergency, call your local emergency services.</p>
+                        </div>
+                        
+                        <div class="about-card">
+                            <h3><i class="fas fa-lightbulb"></i> How to Use</h3>
+                            <ul>
+                                <li>Describe your symptoms clearly in the chat</li>
+                                <li>Review the possible conditions suggested</li>
+                                <li>Check medication and specialist recommendations</li>
+                                <li>Consult a healthcare professional</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="about-card">
+                            <h3><i class="fas fa-database"></i> Technology Stack</h3>
+                            <ul>
+                                <li><strong>Backend:</strong> Python Flask</li>
+                                <li><strong>Frontend:</strong> HTML, CSS, JavaScript</li>
+                                <li><strong>Database:</strong> In-memory disease database</li>
+                                <li><strong>Communication:</strong> RESTful API</li>
+                            </ul>
+                        </div>
+
+                        <div class="about-card">
+                            <h3><i class="fas fa-check-circle"></i> Features</h3>
+                            <ul>
+                                <li>Symptom-based disease prediction</li>
+                                <li>Diagnosis information</li>
+                                <li>Medication suggestions</li>
+                                <li>Specialist recommendations</li>
+                                <li>Health tips and wellness advice</li>
+                                <li>Chat history (during session)</li>
+                            </ul>
+                        </div>
+
+                        <div class="about-card">
+                            <h3><i class="fas fa-envelope"></i> Contact & Support</h3>
+                            <p>For issues or suggestions, please contact the development team. Your feedback helps us improve the service.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Disease Details Modal -->
+    <div class="modal" id="diseaseModal">
+        <div class="modal-content">
+            <span class="modal-close">&times;</span>
+            <div id="modalBody">
+                <!-- Disease details will be inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
